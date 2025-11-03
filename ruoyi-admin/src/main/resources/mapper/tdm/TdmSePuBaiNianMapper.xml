@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmSePuBaiNianMapper">
+
+    <resultMap type="TdmSePuBaiNian" id="TdmSePuBaiNianResult">
+        <result property="id"    column="id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="baiNianType"    column="bai_nian_type"    />
+        <result property="content"    column="content"    />
+        <result property="shenHe"    column="shen_he"    />
+        <result property="typeId"    column="type_id"    />
+    </resultMap>
+
+    <sql id="selectTdmSePuBaiNianVo">
+        select id, create_by_name, create_time, update_by_name, update_time, bai_nian_type, content, shen_he, type_id from tdm_se_pu_bai_nian
+    </sql>
+
+    <select id="selectTdmSePuBaiNianList" parameterType="TdmSePuBaiNian" resultMap="TdmSePuBaiNianResult">
+        <include refid="selectTdmSePuBaiNianVo"/>
+        <where>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="baiNianType != null "> and bai_nian_type = #{baiNianType}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+        </where>
+    </select>
+
+    <select id="selectTdmSePuBaiNianById" parameterType="Long" resultMap="TdmSePuBaiNianResult">
+        <include refid="selectTdmSePuBaiNianVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTdmSePuBaiNian" parameterType="TdmSePuBaiNian" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_se_pu_bai_nian
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="baiNianType != null">bai_nian_type,</if>
+            <if test="content != null">content,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="typeId != null">type_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="baiNianType != null">#{baiNianType},</if>
+            <if test="content != null">#{content},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="typeId != null">#{typeId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTdmSePuBaiNian" parameterType="TdmSePuBaiNian">
+        update tdm_se_pu_bai_nian
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="baiNianType != null">bai_nian_type = #{baiNianType},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmSePuBaiNianById" parameterType="Long">
+        delete from tdm_se_pu_bai_nian where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmSePuBaiNianByIds" parameterType="String">
+        delete from tdm_se_pu_bai_nian where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

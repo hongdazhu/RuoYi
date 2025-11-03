@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmCasMapper">
+    
+    <resultMap type="TdmCas" id="TdmCasResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="casNo"    column="cas_no"    />
+        <result property="chanPinMingCheng"    column="chan_pin_ming_cheng"    />
+        <result property="yingWenMingCheng"    column="ying_wen_ming_cheng"    />
+        <result property="fenZiShi"    column="fen_zi_shi"    />
+        <result property="fenZiLiang"    column="fen_zi_liang"    />
+        <result property="fenZiJieGou"    column="fen_zi_jie_gou"    />
+        <result property="wuLiTeZheng"    column="wu_li_te_zheng"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmCasVo">
+        select id, type_id, cas_no, chan_pin_ming_cheng, ying_wen_ming_cheng, fen_zi_shi, fen_zi_liang, fen_zi_jie_gou, wu_li_te_zheng, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, shen_he from tdm_cas
+    </sql>
+
+    <select id="selectTdmCasList" parameterType="TdmCas" resultMap="TdmCasResult">
+        <include refid="selectTdmCasVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="casNo != null  and casNo != ''"> and cas_no = #{casNo}</if>
+            <if test="chanPinMingCheng != null  and chanPinMingCheng != ''"> and chan_pin_ming_cheng = #{chanPinMingCheng}</if>
+            <if test="yingWenMingCheng != null  and yingWenMingCheng != ''"> and ying_wen_ming_cheng = #{yingWenMingCheng}</if>
+            <if test="fenZiShi != null  and fenZiShi != ''"> and fen_zi_shi = #{fenZiShi}</if>
+            <if test="fenZiLiang != null  and fenZiLiang != ''"> and fen_zi_liang = #{fenZiLiang}</if>
+            <if test="fenZiJieGou != null  and fenZiJieGou != ''"> and fen_zi_jie_gou = #{fenZiJieGou}</if>
+            <if test="wuLiTeZheng != null  and wuLiTeZheng != ''"> and wu_li_te_zheng = #{wuLiTeZheng}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmCasById" parameterType="Long" resultMap="TdmCasResult">
+        <include refid="selectTdmCasVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmCas" parameterType="TdmCas" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_cas
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="casNo != null and casNo != ''">cas_no,</if>
+            <if test="chanPinMingCheng != null and chanPinMingCheng != ''">chan_pin_ming_cheng,</if>
+            <if test="yingWenMingCheng != null">ying_wen_ming_cheng,</if>
+            <if test="fenZiShi != null">fen_zi_shi,</if>
+            <if test="fenZiLiang != null">fen_zi_liang,</if>
+            <if test="fenZiJieGou != null">fen_zi_jie_gou,</if>
+            <if test="wuLiTeZheng != null">wu_li_te_zheng,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="casNo != null and casNo != ''">#{casNo},</if>
+            <if test="chanPinMingCheng != null and chanPinMingCheng != ''">#{chanPinMingCheng},</if>
+            <if test="yingWenMingCheng != null">#{yingWenMingCheng},</if>
+            <if test="fenZiShi != null">#{fenZiShi},</if>
+            <if test="fenZiLiang != null">#{fenZiLiang},</if>
+            <if test="fenZiJieGou != null">#{fenZiJieGou},</if>
+            <if test="wuLiTeZheng != null">#{wuLiTeZheng},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmCas" parameterType="TdmCas">
+        update tdm_cas
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="casNo != null and casNo != ''">cas_no = #{casNo},</if>
+            <if test="chanPinMingCheng != null and chanPinMingCheng != ''">chan_pin_ming_cheng = #{chanPinMingCheng},</if>
+            <if test="yingWenMingCheng != null">ying_wen_ming_cheng = #{yingWenMingCheng},</if>
+            <if test="fenZiShi != null">fen_zi_shi = #{fenZiShi},</if>
+            <if test="fenZiLiang != null">fen_zi_liang = #{fenZiLiang},</if>
+            <if test="fenZiJieGou != null">fen_zi_jie_gou = #{fenZiJieGou},</if>
+            <if test="wuLiTeZheng != null">wu_li_te_zheng = #{wuLiTeZheng},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmCasById" parameterType="Long">
+        delete from tdm_cas where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmCasByIds" parameterType="String">
+        delete from tdm_cas where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

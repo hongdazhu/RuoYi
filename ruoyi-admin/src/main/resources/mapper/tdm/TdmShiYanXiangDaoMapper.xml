@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmShiYanXiangDaoMapper">
+
+    <resultMap type="TdmShiYanXiangDao" id="TdmShiYanXiangDaoResult">
+        <result property="id"    column="id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="xiangLei"    column="xiang_lei"    />
+        <result property="xiangName"    column="xiang_name"    />
+        <result property="uedit"    column="uedit"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmShiYanXiangDaoVo">
+        select id, create_by_name, create_time, update_by_name, update_time, xiang_lei, xiang_name, uedit, type_id, shen_he from tdm_shi_yan_xiang_dao
+    </sql>
+
+    <select id="selectTdmShiYanXiangDaoList" parameterType="TdmShiYanXiangDao" resultMap="TdmShiYanXiangDaoResult">
+        <include refid="selectTdmShiYanXiangDaoVo"/>
+        <where>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="xiangLei != null "> and xiang_lei = #{xiangLei}</if>
+            <if test="xiangName != null  and xiangName != ''"> and xiang_name like concat('%', #{xiangName}, '%')</if>
+            <if test="uedit != null  and uedit != ''"> and uedit = #{uedit}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+
+    <select id="selectTdmShiYanXiangDaoById" parameterType="Long" resultMap="TdmShiYanXiangDaoResult">
+        <include refid="selectTdmShiYanXiangDaoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTdmShiYanXiangDao" parameterType="TdmShiYanXiangDao" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_shi_yan_xiang_dao
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="xiangLei != null">xiang_lei,</if>
+            <if test="xiangName != null">xiang_name,</if>
+            <if test="uedit != null">uedit,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="xiangLei != null">#{xiangLei},</if>
+            <if test="xiangName != null">#{xiangName},</if>
+            <if test="uedit != null">#{uedit},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTdmShiYanXiangDao" parameterType="TdmShiYanXiangDao">
+        update tdm_shi_yan_xiang_dao
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="xiangLei != null">xiang_lei = #{xiangLei},</if>
+            <if test="xiangName != null">xiang_name = #{xiangName},</if>
+            <if test="uedit != null">uedit = #{uedit},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmShiYanXiangDaoById" parameterType="Long">
+        delete from tdm_shi_yan_xiang_dao where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmShiYanXiangDaoByIds" parameterType="String">
+        delete from tdm_shi_yan_xiang_dao where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

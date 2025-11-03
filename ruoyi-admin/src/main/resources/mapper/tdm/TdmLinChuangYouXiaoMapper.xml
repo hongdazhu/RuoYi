@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmLinChuangYouXiaoMapper">
+    
+    <resultMap type="TdmLinChuangYouXiao" id="TdmLinChuangYouXiaoResult">
+        <result property="id"    column="id"    />
+        <result property="yaoPinMingCheng"    column="yao_pin_ming_cheng"    />
+        <result property="shiYingZheng"    column="shi_ying_zheng"    />
+        <result property="youXiaoNongDuFanWei"    column="you_xiao_nong_du_fan_wei"    />
+        <result property="danWei"    column="dan_wei"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmLinChuangYouXiaoVo">
+        select id, yao_pin_ming_cheng, shi_ying_zheng, you_xiao_nong_du_fan_wei, dan_wei, create_time, update_time, type_id, shen_he from tdm_lin_chuang_you_xiao
+    </sql>
+
+    <select id="selectTdmLinChuangYouXiaoList" parameterType="TdmLinChuangYouXiao" resultMap="TdmLinChuangYouXiaoResult">
+        <include refid="selectTdmLinChuangYouXiaoVo"/>
+        <where>  
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shiYingZheng != null  and shiYingZheng != ''"> and shi_ying_zheng = #{shiYingZheng}</if>
+            <if test="youXiaoNongDuFanWei != null  and youXiaoNongDuFanWei != ''"> and you_xiao_nong_du_fan_wei = #{youXiaoNongDuFanWei}</if>
+            <if test="danWei != null  and danWei != ''"> and dan_wei = #{danWei}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmLinChuangYouXiaoById" parameterType="Long" resultMap="TdmLinChuangYouXiaoResult">
+        <include refid="selectTdmLinChuangYouXiaoVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmLinChuangYouXiao" parameterType="TdmLinChuangYouXiao" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_lin_chuang_you_xiao
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng,</if>
+            <if test="shiYingZheng != null">shi_ying_zheng,</if>
+            <if test="youXiaoNongDuFanWei != null">you_xiao_nong_du_fan_wei,</if>
+            <if test="danWei != null">dan_wei,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="yaoPinMingCheng != null">#{yaoPinMingCheng},</if>
+            <if test="shiYingZheng != null">#{shiYingZheng},</if>
+            <if test="youXiaoNongDuFanWei != null">#{youXiaoNongDuFanWei},</if>
+            <if test="danWei != null">#{danWei},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmLinChuangYouXiao" parameterType="TdmLinChuangYouXiao">
+        update tdm_lin_chuang_you_xiao
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng = #{yaoPinMingCheng},</if>
+            <if test="shiYingZheng != null">shi_ying_zheng = #{shiYingZheng},</if>
+            <if test="youXiaoNongDuFanWei != null">you_xiao_nong_du_fan_wei = #{youXiaoNongDuFanWei},</if>
+            <if test="danWei != null">dan_wei = #{danWei},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmLinChuangYouXiaoById" parameterType="Long">
+        delete from tdm_lin_chuang_you_xiao where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmLinChuangYouXiaoByIds" parameterType="String">
+        delete from tdm_lin_chuang_you_xiao where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

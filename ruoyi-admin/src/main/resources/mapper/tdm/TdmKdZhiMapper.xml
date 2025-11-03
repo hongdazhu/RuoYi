@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmKdZhiMapper">
+    
+    <resultMap type="TdmKdZhi" id="TdmKdZhiResult">
+        <result property="id"    column="id"    />
+        <result property="jianCeFangFa"    column="jian_ce_fang_fa"    />
+        <result property="yaoWu"    column="yao_wu"    />
+        <result property="shouTi"    column="shou_ti"    />
+        <result property="shouTiCaiLiao"    column="shou_ti_cai_liao"    />
+        <result property="kdZhi"    column="Kd_zhi"    />
+        <result property="wenXian"    column="wen_xian"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmKdZhiVo">
+        select id, jian_ce_fang_fa, yao_wu, shou_ti, shou_ti_cai_liao, Kd_zhi, wen_xian, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, type_id, shen_he from tdm_kd_zhi
+    </sql>
+
+    <select id="selectTdmKdZhiList" parameterType="TdmKdZhi" resultMap="TdmKdZhiResult">
+        <include refid="selectTdmKdZhiVo"/>
+        <where>  
+            <if test="jianCeFangFa != null  and jianCeFangFa != ''"> and jian_ce_fang_fa = #{jianCeFangFa}</if>
+            <if test="yaoWu != null  and yaoWu != ''"> and yao_wu = #{yaoWu}</if>
+            <if test="shouTi != null  and shouTi != ''"> and shou_ti = #{shouTi}</if>
+            <if test="shouTiCaiLiao != null  and shouTiCaiLiao != ''"> and shou_ti_cai_liao = #{shouTiCaiLiao}</if>
+            <if test="kdZhi != null  and kdZhi != ''"> and Kd_zhi = #{kdZhi}</if>
+            <if test="wenXian != null  and wenXian != ''"> and wen_xian = #{wenXian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmKdZhiById" parameterType="Long" resultMap="TdmKdZhiResult">
+        <include refid="selectTdmKdZhiVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmKdZhi" parameterType="TdmKdZhi" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_kd_zhi
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="jianCeFangFa != null">jian_ce_fang_fa,</if>
+            <if test="yaoWu != null">yao_wu,</if>
+            <if test="shouTi != null">shou_ti,</if>
+            <if test="shouTiCaiLiao != null">shou_ti_cai_liao,</if>
+            <if test="kdZhi != null">Kd_zhi,</if>
+            <if test="wenXian != null">wen_xian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="jianCeFangFa != null">#{jianCeFangFa},</if>
+            <if test="yaoWu != null">#{yaoWu},</if>
+            <if test="shouTi != null">#{shouTi},</if>
+            <if test="shouTiCaiLiao != null">#{shouTiCaiLiao},</if>
+            <if test="kdZhi != null">#{kdZhi},</if>
+            <if test="wenXian != null">#{wenXian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmKdZhi" parameterType="TdmKdZhi">
+        update tdm_kd_zhi
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="jianCeFangFa != null">jian_ce_fang_fa = #{jianCeFangFa},</if>
+            <if test="yaoWu != null">yao_wu = #{yaoWu},</if>
+            <if test="shouTi != null">shou_ti = #{shouTi},</if>
+            <if test="shouTiCaiLiao != null">shou_ti_cai_liao = #{shouTiCaiLiao},</if>
+            <if test="kdZhi != null">Kd_zhi = #{kdZhi},</if>
+            <if test="wenXian != null">wen_xian = #{wenXian},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmKdZhiById" parameterType="Long">
+        delete from tdm_kd_zhi where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmKdZhiByIds" parameterType="String">
+        delete from tdm_kd_zhi where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

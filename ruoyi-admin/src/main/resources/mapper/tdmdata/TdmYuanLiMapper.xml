@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdmdata.mapper.TdmYuanLiMapper">
+    
+    <resultMap type="TdmYuanLi" id="TdmYuanLiResult">
+        <result property="id"    column="id"    />
+        <result property="cmcJuTiYuanLi"    column="CMC_ju_ti_yuan_li"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmYuanLiVo">
+        select id, CMC_ju_ti_yuan_li, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, type_id, shen_he from tdm_yuan_li
+    </sql>
+
+    <select id="selectTdmYuanLiList" parameterType="TdmYuanLi" resultMap="TdmYuanLiResult">
+        <include refid="selectTdmYuanLiVo"/>
+        <where>  
+            <if test="cmcJuTiYuanLi != null  and cmcJuTiYuanLi != ''"> and CMC_ju_ti_yuan_li = #{cmcJuTiYuanLi}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmYuanLiById" parameterType="Long" resultMap="TdmYuanLiResult">
+        <include refid="selectTdmYuanLiVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmYuanLi" parameterType="TdmYuanLi" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_yuan_li
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="cmcJuTiYuanLi != null">CMC_ju_ti_yuan_li,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="cmcJuTiYuanLi != null">#{cmcJuTiYuanLi},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmYuanLi" parameterType="TdmYuanLi">
+        update tdm_yuan_li
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="cmcJuTiYuanLi != null">CMC_ju_ti_yuan_li = #{cmcJuTiYuanLi},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmYuanLiById" parameterType="Long">
+        delete from tdm_yuan_li where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmYuanLiByIds" parameterType="String">
+        delete from tdm_yuan_li where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

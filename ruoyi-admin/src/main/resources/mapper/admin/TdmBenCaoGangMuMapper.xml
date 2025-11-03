@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmBenCaoGangMuMapper">
+    
+    <resultMap type="TdmBenCaoGangMu" id="TdmBenCaoGangMuResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shiMing"    column="shi_ming"    />
+        <result property="qiWei"    column="qi_wei"    />
+        <result property="zhuZhi"    column="zhu_zhi"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmBenCaoGangMuVo">
+        select id, type_id, create_time, update_time, shi_ming, qi_wei, zhu_zhi, shen_he from tdm_ben_cao_gang_mu
+    </sql>
+
+    <select id="selectTdmBenCaoGangMuList" parameterType="TdmBenCaoGangMu" resultMap="TdmBenCaoGangMuResult">
+        <include refid="selectTdmBenCaoGangMuVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shiMing != null  and shiMing != ''"> and shi_ming = #{shiMing}</if>
+            <if test="qiWei != null  and qiWei != ''"> and qi_wei = #{qiWei}</if>
+            <if test="zhuZhi != null  and zhuZhi != ''"> and zhu_zhi = #{zhuZhi}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmBenCaoGangMuById" parameterType="Integer" resultMap="TdmBenCaoGangMuResult">
+        <include refid="selectTdmBenCaoGangMuVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmBenCaoGangMu" parameterType="TdmBenCaoGangMu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_ben_cao_gang_mu
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shiMing != null">shi_ming,</if>
+            <if test="qiWei != null">qi_wei,</if>
+            <if test="zhuZhi != null">zhu_zhi,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shiMing != null">#{shiMing},</if>
+            <if test="qiWei != null">#{qiWei},</if>
+            <if test="zhuZhi != null">#{zhuZhi},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmBenCaoGangMu" parameterType="TdmBenCaoGangMu">
+        update tdm_ben_cao_gang_mu
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shiMing != null">shi_ming = #{shiMing},</if>
+            <if test="qiWei != null">qi_wei = #{qiWei},</if>
+            <if test="zhuZhi != null">zhu_zhi = #{zhuZhi},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmBenCaoGangMuById" parameterType="Integer">
+        delete from tdm_ben_cao_gang_mu where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmBenCaoGangMuByIds" parameterType="String">
+        delete from tdm_ben_cao_gang_mu where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

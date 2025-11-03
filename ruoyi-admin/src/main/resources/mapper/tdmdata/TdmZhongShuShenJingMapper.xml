@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdmdata.mapper.TdmZhongShuShenJingMapper">
+    
+    <resultMap type="TdmZhongShuShenJing" id="TdmZhongShuShenJingResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="tongYongMing"    column="tong_yong_ming"    />
+        <result property="dengJiHao"    column="deng_ji_hao"    />
+        <result property="fenZiShi"    column="fen_zi_shi"    />
+        <result property="fenZiLiang"    column="fen_zi_liang"    />
+        <result property="zhuYaoGongXiao"    column="zhu_yao_gong_xiao"    />
+        <result property="shiYingZheng"    column="shi_ying_zheng"    />
+        <result property="shangPinMing"    column="shang_pin_ming"    />
+        <result property="shengChanQiYe"    column="sheng_chan_qi_ye"    />
+        <result property="jiXing"    column="ji_xing"    />
+        <result property="geiYaoTuJing"    column="gei_yao_tu_jing"    />
+        <result property="youXianQi"    column="you_xian_qi"    />
+        <result property="yongFaYongLiang"    column="yong_fa_yong_liang"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmZhongShuShenJingVo">
+        select id, type_id, tong_yong_ming, deng_ji_hao, fen_zi_shi, fen_zi_liang, zhu_yao_gong_xiao, shi_ying_zheng, shang_pin_ming, sheng_chan_qi_ye, ji_xing, gei_yao_tu_jing, you_xian_qi, yong_fa_yong_liang, create_time, update_time, shen_he from tdm_zhong_shu_shen_jing
+    </sql>
+
+    <select id="selectTdmZhongShuShenJingList" parameterType="TdmZhongShuShenJing" resultMap="TdmZhongShuShenJingResult">
+        <include refid="selectTdmZhongShuShenJingVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="tongYongMing != null  and tongYongMing != ''"> and tong_yong_ming = #{tongYongMing}</if>
+            <if test="dengJiHao != null  and dengJiHao != ''"> and deng_ji_hao = #{dengJiHao}</if>
+            <if test="fenZiShi != null  and fenZiShi != ''"> and fen_zi_shi = #{fenZiShi}</if>
+            <if test="fenZiLiang != null  and fenZiLiang != ''"> and fen_zi_liang = #{fenZiLiang}</if>
+            <if test="zhuYaoGongXiao != null  and zhuYaoGongXiao != ''"> and zhu_yao_gong_xiao = #{zhuYaoGongXiao}</if>
+            <if test="shiYingZheng != null  and shiYingZheng != ''"> and shi_ying_zheng = #{shiYingZheng}</if>
+            <if test="shangPinMing != null  and shangPinMing != ''"> and shang_pin_ming = #{shangPinMing}</if>
+            <if test="shengChanQiYe != null  and shengChanQiYe != ''"> and sheng_chan_qi_ye = #{shengChanQiYe}</if>
+            <if test="jiXing != null  and jiXing != ''"> and ji_xing = #{jiXing}</if>
+            <if test="geiYaoTuJing != null  and geiYaoTuJing != ''"> and gei_yao_tu_jing = #{geiYaoTuJing}</if>
+            <if test="youXianQi != null  and youXianQi != ''"> and you_xian_qi = #{youXianQi}</if>
+            <if test="yongFaYongLiang != null  and yongFaYongLiang != ''"> and yong_fa_yong_liang = #{yongFaYongLiang}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmZhongShuShenJingById" parameterType="Long" resultMap="TdmZhongShuShenJingResult">
+        <include refid="selectTdmZhongShuShenJingVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmZhongShuShenJing" parameterType="TdmZhongShuShenJing" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_zhong_shu_shen_jing
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="tongYongMing != null">tong_yong_ming,</if>
+            <if test="dengJiHao != null">deng_ji_hao,</if>
+            <if test="fenZiShi != null">fen_zi_shi,</if>
+            <if test="fenZiLiang != null">fen_zi_liang,</if>
+            <if test="zhuYaoGongXiao != null">zhu_yao_gong_xiao,</if>
+            <if test="shiYingZheng != null">shi_ying_zheng,</if>
+            <if test="shangPinMing != null">shang_pin_ming,</if>
+            <if test="shengChanQiYe != null">sheng_chan_qi_ye,</if>
+            <if test="jiXing != null">ji_xing,</if>
+            <if test="geiYaoTuJing != null">gei_yao_tu_jing,</if>
+            <if test="youXianQi != null">you_xian_qi,</if>
+            <if test="yongFaYongLiang != null">yong_fa_yong_liang,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="tongYongMing != null">#{tongYongMing},</if>
+            <if test="dengJiHao != null">#{dengJiHao},</if>
+            <if test="fenZiShi != null">#{fenZiShi},</if>
+            <if test="fenZiLiang != null">#{fenZiLiang},</if>
+            <if test="zhuYaoGongXiao != null">#{zhuYaoGongXiao},</if>
+            <if test="shiYingZheng != null">#{shiYingZheng},</if>
+            <if test="shangPinMing != null">#{shangPinMing},</if>
+            <if test="shengChanQiYe != null">#{shengChanQiYe},</if>
+            <if test="jiXing != null">#{jiXing},</if>
+            <if test="geiYaoTuJing != null">#{geiYaoTuJing},</if>
+            <if test="youXianQi != null">#{youXianQi},</if>
+            <if test="yongFaYongLiang != null">#{yongFaYongLiang},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmZhongShuShenJing" parameterType="TdmZhongShuShenJing">
+        update tdm_zhong_shu_shen_jing
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="tongYongMing != null">tong_yong_ming = #{tongYongMing},</if>
+            <if test="dengJiHao != null">deng_ji_hao = #{dengJiHao},</if>
+            <if test="fenZiShi != null">fen_zi_shi = #{fenZiShi},</if>
+            <if test="fenZiLiang != null">fen_zi_liang = #{fenZiLiang},</if>
+            <if test="zhuYaoGongXiao != null">zhu_yao_gong_xiao = #{zhuYaoGongXiao},</if>
+            <if test="shiYingZheng != null">shi_ying_zheng = #{shiYingZheng},</if>
+            <if test="shangPinMing != null">shang_pin_ming = #{shangPinMing},</if>
+            <if test="shengChanQiYe != null">sheng_chan_qi_ye = #{shengChanQiYe},</if>
+            <if test="jiXing != null">ji_xing = #{jiXing},</if>
+            <if test="geiYaoTuJing != null">gei_yao_tu_jing = #{geiYaoTuJing},</if>
+            <if test="youXianQi != null">you_xian_qi = #{youXianQi},</if>
+            <if test="yongFaYongLiang != null">yong_fa_yong_liang = #{yongFaYongLiang},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmZhongShuShenJingById" parameterType="Long">
+        delete from tdm_zhong_shu_shen_jing where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmZhongShuShenJingByIds" parameterType="String">
+        delete from tdm_zhong_shu_shen_jing where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

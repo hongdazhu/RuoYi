@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmSanYiLiaoQiXieMapper">
+    
+    <resultMap type="TdmSanYiLiaoQiXie" id="TdmSanYiLiaoQiXieResult">
+        <result property="id"    column="id"    />
+        <result property="yiLeiBie"    column="yi_lei_bie"    />
+        <result property="yiJiChanPin"    column="yi_ji_chan_pin"    />
+        <result property="erJiChanPin"    column="er_ji_chan_pin"    />
+        <result property="chanPinMiaoShu"    column="chan_pin_miao_shu"    />
+        <result property="yuQiYongTu"    column="yu_qi_yong_tu"    />
+        <result property="pinMingJuLi"    column="pin_ming_ju_li"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmSanYiLiaoQiXieVo">
+        select id, yi_lei_bie, yi_ji_chan_pin, er_ji_chan_pin, chan_pin_miao_shu, yu_qi_yong_tu, pin_ming_ju_li, create_time, update_time, type_id, shen_he from tdm_san_yi_liao_qi_xie
+    </sql>
+
+    <select id="selectTdmSanYiLiaoQiXieList" parameterType="TdmSanYiLiaoQiXie" resultMap="TdmSanYiLiaoQiXieResult">
+        <include refid="selectTdmSanYiLiaoQiXieVo"/>
+        <where>  
+            <if test="yiLeiBie != null "> and yi_lei_bie = #{yiLeiBie}</if>
+            <if test="yiJiChanPin != null  and yiJiChanPin != ''"> and yi_ji_chan_pin = #{yiJiChanPin}</if>
+            <if test="erJiChanPin != null  and erJiChanPin != ''"> and er_ji_chan_pin = #{erJiChanPin}</if>
+            <if test="chanPinMiaoShu != null  and chanPinMiaoShu != ''"> and chan_pin_miao_shu = #{chanPinMiaoShu}</if>
+            <if test="yuQiYongTu != null  and yuQiYongTu != ''"> and yu_qi_yong_tu = #{yuQiYongTu}</if>
+            <if test="pinMingJuLi != null  and pinMingJuLi != ''"> and pin_ming_ju_li = #{pinMingJuLi}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmSanYiLiaoQiXieById" parameterType="Long" resultMap="TdmSanYiLiaoQiXieResult">
+        <include refid="selectTdmSanYiLiaoQiXieVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmSanYiLiaoQiXie" parameterType="TdmSanYiLiaoQiXie" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_san_yi_liao_qi_xie
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="yiLeiBie != null">yi_lei_bie,</if>
+            <if test="yiJiChanPin != null">yi_ji_chan_pin,</if>
+            <if test="erJiChanPin != null">er_ji_chan_pin,</if>
+            <if test="chanPinMiaoShu != null">chan_pin_miao_shu,</if>
+            <if test="yuQiYongTu != null">yu_qi_yong_tu,</if>
+            <if test="pinMingJuLi != null">pin_ming_ju_li,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="yiLeiBie != null">#{yiLeiBie},</if>
+            <if test="yiJiChanPin != null">#{yiJiChanPin},</if>
+            <if test="erJiChanPin != null">#{erJiChanPin},</if>
+            <if test="chanPinMiaoShu != null">#{chanPinMiaoShu},</if>
+            <if test="yuQiYongTu != null">#{yuQiYongTu},</if>
+            <if test="pinMingJuLi != null">#{pinMingJuLi},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmSanYiLiaoQiXie" parameterType="TdmSanYiLiaoQiXie">
+        update tdm_san_yi_liao_qi_xie
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="yiLeiBie != null">yi_lei_bie = #{yiLeiBie},</if>
+            <if test="yiJiChanPin != null">yi_ji_chan_pin = #{yiJiChanPin},</if>
+            <if test="erJiChanPin != null">er_ji_chan_pin = #{erJiChanPin},</if>
+            <if test="chanPinMiaoShu != null">chan_pin_miao_shu = #{chanPinMiaoShu},</if>
+            <if test="yuQiYongTu != null">yu_qi_yong_tu = #{yuQiYongTu},</if>
+            <if test="pinMingJuLi != null">pin_ming_ju_li = #{pinMingJuLi},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmSanYiLiaoQiXieById" parameterType="Long">
+        delete from tdm_san_yi_liao_qi_xie where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmSanYiLiaoQiXieByIds" parameterType="String">
+        delete from tdm_san_yi_liao_qi_xie where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

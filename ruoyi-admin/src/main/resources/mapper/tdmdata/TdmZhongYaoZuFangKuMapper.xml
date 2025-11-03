@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdmdata.mapper.TdmZhongYaoZuFangKuMapper">
+    
+    <resultMap type="TdmZhongYaoZuFangKu" id="TdmZhongYaoZuFangKuResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="zhongWenMingCheng"    column="zhong_wen_ming_cheng"    />
+        <result property="yingWenMingCheng"    column="ying_wen_ming_cheng"    />
+        <result property="dengLuHao"    column="deng_lu_hao"    />
+        <result property="fenZiShi"    column="fen_zi_shi"    />
+        <result property="fenZiLiang"    column="fen_zi_liang"    />
+        <result property="wuLiHuaXueXingZhi"    column="wu_li_hua_xue_xing_zhi"    />
+        <result property="shengWuHuoXingShuJu"    column="sheng_wu_huo_xing_shu_ju"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmZhongYaoZuFangKuVo">
+        select id, type_id, create_time, update_time, zhong_wen_ming_cheng, ying_wen_ming_cheng, deng_lu_hao, fen_zi_shi, fen_zi_liang, wu_li_hua_xue_xing_zhi, sheng_wu_huo_xing_shu_ju, shen_he from tdm_zhong_yao_zu_fang_ku
+    </sql>
+
+    <select id="selectTdmZhongYaoZuFangKuList" parameterType="TdmZhongYaoZuFangKu" resultMap="TdmZhongYaoZuFangKuResult">
+        <include refid="selectTdmZhongYaoZuFangKuVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="zhongWenMingCheng != null  and zhongWenMingCheng != ''"> and zhong_wen_ming_cheng = #{zhongWenMingCheng}</if>
+            <if test="yingWenMingCheng != null  and yingWenMingCheng != ''"> and ying_wen_ming_cheng = #{yingWenMingCheng}</if>
+            <if test="dengLuHao != null  and dengLuHao != ''"> and deng_lu_hao = #{dengLuHao}</if>
+            <if test="fenZiShi != null  and fenZiShi != ''"> and fen_zi_shi = #{fenZiShi}</if>
+            <if test="fenZiLiang != null  and fenZiLiang != ''"> and fen_zi_liang = #{fenZiLiang}</if>
+            <if test="wuLiHuaXueXingZhi != null  and wuLiHuaXueXingZhi != ''"> and wu_li_hua_xue_xing_zhi = #{wuLiHuaXueXingZhi}</if>
+            <if test="shengWuHuoXingShuJu != null  and shengWuHuoXingShuJu != ''"> and sheng_wu_huo_xing_shu_ju = #{shengWuHuoXingShuJu}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmZhongYaoZuFangKuById" parameterType="Long" resultMap="TdmZhongYaoZuFangKuResult">
+        <include refid="selectTdmZhongYaoZuFangKuVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmZhongYaoZuFangKu" parameterType="TdmZhongYaoZuFangKu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_zhong_yao_zu_fang_ku
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="zhongWenMingCheng != null">zhong_wen_ming_cheng,</if>
+            <if test="yingWenMingCheng != null">ying_wen_ming_cheng,</if>
+            <if test="dengLuHao != null">deng_lu_hao,</if>
+            <if test="fenZiShi != null">fen_zi_shi,</if>
+            <if test="fenZiLiang != null">fen_zi_liang,</if>
+            <if test="wuLiHuaXueXingZhi != null">wu_li_hua_xue_xing_zhi,</if>
+            <if test="shengWuHuoXingShuJu != null">sheng_wu_huo_xing_shu_ju,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="zhongWenMingCheng != null">#{zhongWenMingCheng},</if>
+            <if test="yingWenMingCheng != null">#{yingWenMingCheng},</if>
+            <if test="dengLuHao != null">#{dengLuHao},</if>
+            <if test="fenZiShi != null">#{fenZiShi},</if>
+            <if test="fenZiLiang != null">#{fenZiLiang},</if>
+            <if test="wuLiHuaXueXingZhi != null">#{wuLiHuaXueXingZhi},</if>
+            <if test="shengWuHuoXingShuJu != null">#{shengWuHuoXingShuJu},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmZhongYaoZuFangKu" parameterType="TdmZhongYaoZuFangKu">
+        update tdm_zhong_yao_zu_fang_ku
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="zhongWenMingCheng != null">zhong_wen_ming_cheng = #{zhongWenMingCheng},</if>
+            <if test="yingWenMingCheng != null">ying_wen_ming_cheng = #{yingWenMingCheng},</if>
+            <if test="dengLuHao != null">deng_lu_hao = #{dengLuHao},</if>
+            <if test="fenZiShi != null">fen_zi_shi = #{fenZiShi},</if>
+            <if test="fenZiLiang != null">fen_zi_liang = #{fenZiLiang},</if>
+            <if test="wuLiHuaXueXingZhi != null">wu_li_hua_xue_xing_zhi = #{wuLiHuaXueXingZhi},</if>
+            <if test="shengWuHuoXingShuJu != null">sheng_wu_huo_xing_shu_ju = #{shengWuHuoXingShuJu},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmZhongYaoZuFangKuById" parameterType="Long">
+        delete from tdm_zhong_yao_zu_fang_ku where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmZhongYaoZuFangKuByIds" parameterType="String">
+        delete from tdm_zhong_yao_zu_fang_ku where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

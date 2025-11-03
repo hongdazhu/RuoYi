@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmBaoJianPinMapper">
+    
+    <resultMap type="TdmBaoJianPin" id="TdmBaoJianPinResult">
+        <result property="id"    column="id"    />
+        <result property="baoJianLeiXing"    column="bao_jian_lei_xing"    />
+        <result property="pinZhong"    column="pin_zhong"    />
+        <result property="zhuYaoYuanLiao"    column="zhu_yao_yuan_liao"    />
+        <result property="gongXiaoChengFen"    column="gong_xiao_cheng_fen"    />
+        <result property="baoJiangGongNeng"    column="bao_jiang_gong_neng"    />
+        <result property="shiYiRenQun"    column="shi_yi_ren_qun"    />
+        <result property="zhiXingBiaoZhun"    column="zhi_xing_biao_zhun"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmBaoJianPinVo">
+        select id, bao_jian_lei_xing, pin_zhong, zhu_yao_yuan_liao, gong_xiao_cheng_fen, bao_jiang_gong_neng, shi_yi_ren_qun, zhi_xing_biao_zhun, create_time, update_time, type_id, shen_he from tdm_bao_jian_pin
+    </sql>
+
+    <select id="selectTdmBaoJianPinList" parameterType="TdmBaoJianPin" resultMap="TdmBaoJianPinResult">
+        <include refid="selectTdmBaoJianPinVo"/>
+        <where>  
+            <if test="baoJianLeiXing != null "> and bao_jian_lei_xing = #{baoJianLeiXing}</if>
+            <if test="pinZhong != null  and pinZhong != ''"> and pin_zhong = #{pinZhong}</if>
+            <if test="zhuYaoYuanLiao != null  and zhuYaoYuanLiao != ''"> and zhu_yao_yuan_liao = #{zhuYaoYuanLiao}</if>
+            <if test="gongXiaoChengFen != null  and gongXiaoChengFen != ''"> and gong_xiao_cheng_fen = #{gongXiaoChengFen}</if>
+            <if test="baoJiangGongNeng != null  and baoJiangGongNeng != ''"> and bao_jiang_gong_neng = #{baoJiangGongNeng}</if>
+            <if test="shiYiRenQun != null  and shiYiRenQun != ''"> and shi_yi_ren_qun = #{shiYiRenQun}</if>
+            <if test="zhiXingBiaoZhun != null  and zhiXingBiaoZhun != ''"> and zhi_xing_biao_zhun = #{zhiXingBiaoZhun}</if>
+            <if test="params.beginCreateTime != null and params.beginCreateTime != '' and params.endCreateTime != null and params.endCreateTime != ''"> and create_time between #{params.beginCreateTime} and #{params.endCreateTime}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmBaoJianPinById" parameterType="Long" resultMap="TdmBaoJianPinResult">
+        <include refid="selectTdmBaoJianPinVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmBaoJianPin" parameterType="TdmBaoJianPin" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_bao_jian_pin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="baoJianLeiXing != null">bao_jian_lei_xing,</if>
+            <if test="pinZhong != null">pin_zhong,</if>
+            <if test="zhuYaoYuanLiao != null">zhu_yao_yuan_liao,</if>
+            <if test="gongXiaoChengFen != null">gong_xiao_cheng_fen,</if>
+            <if test="baoJiangGongNeng != null">bao_jiang_gong_neng,</if>
+            <if test="shiYiRenQun != null">shi_yi_ren_qun,</if>
+            <if test="zhiXingBiaoZhun != null">zhi_xing_biao_zhun,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="baoJianLeiXing != null">#{baoJianLeiXing},</if>
+            <if test="pinZhong != null">#{pinZhong},</if>
+            <if test="zhuYaoYuanLiao != null">#{zhuYaoYuanLiao},</if>
+            <if test="gongXiaoChengFen != null">#{gongXiaoChengFen},</if>
+            <if test="baoJiangGongNeng != null">#{baoJiangGongNeng},</if>
+            <if test="shiYiRenQun != null">#{shiYiRenQun},</if>
+            <if test="zhiXingBiaoZhun != null">#{zhiXingBiaoZhun},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmBaoJianPin" parameterType="TdmBaoJianPin">
+        update tdm_bao_jian_pin
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="baoJianLeiXing != null">bao_jian_lei_xing = #{baoJianLeiXing},</if>
+            <if test="pinZhong != null">pin_zhong = #{pinZhong},</if>
+            <if test="zhuYaoYuanLiao != null">zhu_yao_yuan_liao = #{zhuYaoYuanLiao},</if>
+            <if test="gongXiaoChengFen != null">gong_xiao_cheng_fen = #{gongXiaoChengFen},</if>
+            <if test="baoJiangGongNeng != null">bao_jiang_gong_neng = #{baoJiangGongNeng},</if>
+            <if test="shiYiRenQun != null">shi_yi_ren_qun = #{shiYiRenQun},</if>
+            <if test="zhiXingBiaoZhun != null">zhi_xing_biao_zhun = #{zhiXingBiaoZhun},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="examine" parameterType="TdmBaoJianPin">
+        update ${pinZhong}
+        set shen_he = #{shenHe} where id = #{id}
+    </update>
+
+    <delete id="deleteTdmBaoJianPinById" parameterType="Long">
+        delete from tdm_bao_jian_pin where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmBaoJianPinByIds" parameterType="String">
+        delete from tdm_bao_jian_pin where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmHouXuanYaoWuKuMapper">
+    
+    <resultMap type="TdmHouXuanYaoWuKu" id="TdmHouXuanYaoWuKuResult">
+        <result property="id"    column="id"    />
+        <result property="tongYongMing"    column="tong_yong_ming"    />
+        <result property="dengJiHao"    column="deng_ji_hao"    />
+        <result property="fenZiShi"    column="fen_zi_shi"    />
+        <result property="fenZiLiang"    column="fen_zi_liang"    />
+        <result property="zhuYaoGongXiao"    column="zhu_yao_gong_xiao"    />
+        <result property="linChuangShiYan"    column="lin_chuang_shi_yan"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shenHe"    column="shen_he"    />
+        <result property="typeId"    column="type_id"    />
+    </resultMap>
+
+    <sql id="selectTdmHouXuanYaoWuKuVo">
+        select id, tong_yong_ming, deng_ji_hao, fen_zi_shi, fen_zi_liang, zhu_yao_gong_xiao, lin_chuang_shi_yan, create_time, update_time, shen_he, type_id from tdm_hou_xuan_yao_wu_ku
+    </sql>
+
+    <select id="selectTdmHouXuanYaoWuKuList" parameterType="TdmHouXuanYaoWuKu" resultMap="TdmHouXuanYaoWuKuResult">
+        <include refid="selectTdmHouXuanYaoWuKuVo"/>
+        <where>  
+            <if test="tongYongMing != null  and tongYongMing != ''"> and tong_yong_ming = #{tongYongMing}</if>
+            <if test="dengJiHao != null  and dengJiHao != ''"> and deng_ji_hao = #{dengJiHao}</if>
+            <if test="fenZiShi != null  and fenZiShi != ''"> and fen_zi_shi = #{fenZiShi}</if>
+            <if test="fenZiLiang != null  and fenZiLiang != ''"> and fen_zi_liang = #{fenZiLiang}</if>
+            <if test="zhuYaoGongXiao != null  and zhuYaoGongXiao != ''"> and zhu_yao_gong_xiao = #{zhuYaoGongXiao}</if>
+            <if test="linChuangShiYan != null  and linChuangShiYan != ''"> and lin_chuang_shi_yan = #{linChuangShiYan}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmHouXuanYaoWuKuById" parameterType="Long" resultMap="TdmHouXuanYaoWuKuResult">
+        <include refid="selectTdmHouXuanYaoWuKuVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmHouXuanYaoWuKu" parameterType="TdmHouXuanYaoWuKu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_hou_xuan_yao_wu_ku
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tongYongMing != null">tong_yong_ming,</if>
+            <if test="dengJiHao != null">deng_ji_hao,</if>
+            <if test="fenZiShi != null">fen_zi_shi,</if>
+            <if test="fenZiLiang != null">fen_zi_liang,</if>
+            <if test="zhuYaoGongXiao != null">zhu_yao_gong_xiao,</if>
+            <if test="linChuangShiYan != null">lin_chuang_shi_yan,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="typeId != null">type_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tongYongMing != null">#{tongYongMing},</if>
+            <if test="dengJiHao != null">#{dengJiHao},</if>
+            <if test="fenZiShi != null">#{fenZiShi},</if>
+            <if test="fenZiLiang != null">#{fenZiLiang},</if>
+            <if test="zhuYaoGongXiao != null">#{zhuYaoGongXiao},</if>
+            <if test="linChuangShiYan != null">#{linChuangShiYan},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="typeId != null">#{typeId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmHouXuanYaoWuKu" parameterType="TdmHouXuanYaoWuKu">
+        update tdm_hou_xuan_yao_wu_ku
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tongYongMing != null">tong_yong_ming = #{tongYongMing},</if>
+            <if test="dengJiHao != null">deng_ji_hao = #{dengJiHao},</if>
+            <if test="fenZiShi != null">fen_zi_shi = #{fenZiShi},</if>
+            <if test="fenZiLiang != null">fen_zi_liang = #{fenZiLiang},</if>
+            <if test="zhuYaoGongXiao != null">zhu_yao_gong_xiao = #{zhuYaoGongXiao},</if>
+            <if test="linChuangShiYan != null">lin_chuang_shi_yan = #{linChuangShiYan},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmHouXuanYaoWuKuById" parameterType="Long">
+        delete from tdm_hou_xuan_yao_wu_ku where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmHouXuanYaoWuKuByIds" parameterType="String">
+        delete from tdm_hou_xuan_yao_wu_ku where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

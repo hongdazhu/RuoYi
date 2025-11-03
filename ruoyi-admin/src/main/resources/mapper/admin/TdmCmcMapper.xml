@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmCmcMapper">
+    
+    <resultMap type="TdmCmc" id="TdmCmcResult">
+        <result property="id"    column="id"    />
+        <result property="fenXiWu"    column="fen_xi_wu"    />
+        <result property="shouTiLeiXing"    column="shou_ti_lei_xing"    />
+        <result property="xiBaoZhu"    column="xi_bao_zhu"    />
+        <result property="sePuZhu"    column="se_pu_zhu"    />
+        <result property="liuSu"    column="liu_su"    />
+        <result property="zhuWen"    column="zhu_wen"    />
+        <result property="jinYangLiang"    column="jin_yang_liang"    />
+        <result property="jianCeBoChang"    column="jian_ce_bo_chang"    />
+        <result property="sePuTu"    column="se_pu_tu"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmCmcVo">
+        select id, fen_xi_wu, shou_ti_lei_xing, xi_bao_zhu, se_pu_zhu, liu_su, zhu_wen, jin_yang_liang, jian_ce_bo_chang, se_pu_tu, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, type_id, shen_he from tdm_cmc
+    </sql>
+
+    <select id="selectTdmCmcList" parameterType="TdmCmc" resultMap="TdmCmcResult">
+        <include refid="selectTdmCmcVo"/>
+        <where>  
+            <if test="fenXiWu != null  and fenXiWu != ''"> and fen_xi_wu = #{fenXiWu}</if>
+            <if test="shouTiLeiXing != null  and shouTiLeiXing != ''"> and shou_ti_lei_xing = #{shouTiLeiXing}</if>
+            <if test="xiBaoZhu != null  and xiBaoZhu != ''"> and xi_bao_zhu = #{xiBaoZhu}</if>
+            <if test="sePuZhu != null  and sePuZhu != ''"> and se_pu_zhu = #{sePuZhu}</if>
+            <if test="liuSu != null  and liuSu != ''"> and liu_su = #{liuSu}</if>
+            <if test="zhuWen != null  and zhuWen != ''"> and zhu_wen = #{zhuWen}</if>
+            <if test="jinYangLiang != null  and jinYangLiang != ''"> and jin_yang_liang = #{jinYangLiang}</if>
+            <if test="jianCeBoChang != null  and jianCeBoChang != ''"> and jian_ce_bo_chang = #{jianCeBoChang}</if>
+            <if test="sePuTu != null  and sePuTu != ''"> and se_pu_tu = #{sePuTu}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmCmcById" parameterType="Long" resultMap="TdmCmcResult">
+        <include refid="selectTdmCmcVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmCmc" parameterType="TdmCmc" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_cmc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fenXiWu != null and fenXiWu != ''">fen_xi_wu,</if>
+            <if test="shouTiLeiXing != null">shou_ti_lei_xing,</if>
+            <if test="xiBaoZhu != null">xi_bao_zhu,</if>
+            <if test="sePuZhu != null">se_pu_zhu,</if>
+            <if test="liuSu != null">liu_su,</if>
+            <if test="zhuWen != null">zhu_wen,</if>
+            <if test="jinYangLiang != null">jin_yang_liang,</if>
+            <if test="jianCeBoChang != null">jian_ce_bo_chang,</if>
+            <if test="sePuTu != null">se_pu_tu,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="typeId != null and typeId != ''">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fenXiWu != null and fenXiWu != ''">#{fenXiWu},</if>
+            <if test="shouTiLeiXing != null">#{shouTiLeiXing},</if>
+            <if test="xiBaoZhu != null">#{xiBaoZhu},</if>
+            <if test="sePuZhu != null">#{sePuZhu},</if>
+            <if test="liuSu != null">#{liuSu},</if>
+            <if test="zhuWen != null">#{zhuWen},</if>
+            <if test="jinYangLiang != null">#{jinYangLiang},</if>
+            <if test="jianCeBoChang != null">#{jianCeBoChang},</if>
+            <if test="sePuTu != null">#{sePuTu},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="typeId != null and typeId != ''">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmCmc" parameterType="TdmCmc">
+        update tdm_cmc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fenXiWu != null and fenXiWu != ''">fen_xi_wu = #{fenXiWu},</if>
+            <if test="shouTiLeiXing != null">shou_ti_lei_xing = #{shouTiLeiXing},</if>
+            <if test="xiBaoZhu != null">xi_bao_zhu = #{xiBaoZhu},</if>
+            <if test="sePuZhu != null">se_pu_zhu = #{sePuZhu},</if>
+            <if test="liuSu != null">liu_su = #{liuSu},</if>
+            <if test="zhuWen != null">zhu_wen = #{zhuWen},</if>
+            <if test="jinYangLiang != null">jin_yang_liang = #{jinYangLiang},</if>
+            <if test="jianCeBoChang != null">jian_ce_bo_chang = #{jianCeBoChang},</if>
+            <if test="sePuTu != null">se_pu_tu = #{sePuTu},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="typeId != null and typeId != ''">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmCmcById" parameterType="Long">
+        delete from tdm_cmc where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmCmcByIds" parameterType="String">
+        delete from tdm_cmc where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

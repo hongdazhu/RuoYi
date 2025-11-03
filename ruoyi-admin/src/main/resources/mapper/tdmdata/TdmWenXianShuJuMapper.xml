@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdmdata.mapper.TdmWenXianShuJuMapper">
+    
+    <resultMap type="TdmWenXianShuJu" id="TdmWenXianShuJuResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="leiXing"    column="lei_xing"    />
+        <result property="biaoTi"    column="biao_ti"    />
+        <result property="zuoZhe"    column="zuo_zhe"    />
+        <result property="guanJianCi"    column="guan_jian_ci"    />
+        <result property="nianFen"    column="nian_fen"    />
+        <result property="laiYuan"    column="lai_yuan"    />
+        <result property="zhaiYao"    column="zhai_yao"    />
+        <result property="canKaoLianJie"    column="can_kao_lian_jie"    />
+        <result property="canKaoFuJian"    column="can_kao_fu_jian"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shenHe"    column="shen_he"    />
+        <result property="yaoPinMingCheng"    column="yao_pin_ming_cheng"    />
+        <result property="shuJuCanShu"    column="shu_ju_can_shu"    />
+        <result property="yaowujiben"    column="yaoWUJiben"    />
+        <result property="yaodaidong"    column="yaoDaidong"    />
+        <result property="zhiliaoyaowu"    column="zhiLiaoyaowu"    />
+        <result property="yaopwuxianghu"    column="yaopWuxianghu"    />
+    </resultMap>
+
+    <sql id="selectTdmWenXianShuJuVo">
+        select id, type_id, lei_xing, biao_ti, zuo_zhe, guan_jian_ci, nian_fen, lai_yuan, zhai_yao, can_kao_lian_jie, can_kao_fu_jian, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, shen_he, yao_pin_ming_cheng, shu_ju_can_shu, yaoWUJiben, yaoDaidong, zhiLiaoyaowu, yaopWuxianghu from tdm_wen_xian_shu_ju
+    </sql>
+
+    <select id="selectTdmWenXianShuJuList" parameterType="TdmWenXianShuJu" resultMap="TdmWenXianShuJuResult">
+        <include refid="selectTdmWenXianShuJuVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            and lei_xing = '1'
+            <if test="biaoTi != null  and biaoTi != ''"> and biao_ti = #{biaoTi}</if>
+            <if test="zuoZhe != null  and zuoZhe != ''"> and zuo_zhe = #{zuoZhe}</if>
+            <if test="guanJianCi != null  and guanJianCi != ''"> and guan_jian_ci = #{guanJianCi}</if>
+            <if test="nianFen != null  and nianFen != ''"> and nian_fen = #{nianFen}</if>
+            <if test="laiYuan != null  and laiYuan != ''"> and lai_yuan = #{laiYuan}</if>
+            <if test="zhaiYao != null  and zhaiYao != ''"> and zhai_yao = #{zhaiYao}</if>
+            <if test="canKaoLianJie != null  and canKaoLianJie != ''"> and can_kao_lian_jie = #{canKaoLianJie}</if>
+            <if test="canKaoFuJian != null  and canKaoFuJian != ''"> and can_kao_fu_jian = #{canKaoFuJian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shuJuCanShu != null  and shuJuCanShu != ''"> and shu_ju_can_shu = #{shuJuCanShu}</if>
+            <if test="yaowujiben != null  and yaowujiben != ''"> and yaoWUJiben = #{yaowujiben}</if>
+            <if test="yaodaidong != null  and yaodaidong != ''"> and yaoDaidong = #{yaodaidong}</if>
+            <if test="zhiliaoyaowu != null  and zhiliaoyaowu != ''"> and zhiLiaoyaowu = #{zhiliaoyaowu}</if>
+            <if test="yaopwuxianghu != null  and yaopwuxianghu != ''"> and yaopWuxianghu = #{yaopwuxianghu}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmWenXianShuJuById" parameterType="Long" resultMap="TdmWenXianShuJuResult">
+        <include refid="selectTdmWenXianShuJuVo"/>
+        where id = #{id}
+    </select>
+<!--    // 复杂样品-->
+    <select id="selectTdmWenXianShuJuListComplex" parameterType="TdmWenXianShuJu" resultMap="TdmWenXianShuJuResult">
+        <include refid="selectTdmWenXianShuJuVo"/>
+        <where>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            and lei_xing = '2'
+            <if test="biaoTi != null  and biaoTi != ''"> and biao_ti = #{biaoTi}</if>
+            <if test="zuoZhe != null  and zuoZhe != ''"> and zuo_zhe = #{zuoZhe}</if>
+            <if test="guanJianCi != null  and guanJianCi != ''"> and guan_jian_ci = #{guanJianCi}</if>
+            <if test="nianFen != null  and nianFen != ''"> and nian_fen = #{nianFen}</if>
+            <if test="laiYuan != null  and laiYuan != ''"> and lai_yuan = #{laiYuan}</if>
+            <if test="zhaiYao != null  and zhaiYao != ''"> and zhai_yao = #{zhaiYao}</if>
+            <if test="canKaoLianJie != null  and canKaoLianJie != ''"> and can_kao_lian_jie = #{canKaoLianJie}</if>
+            <if test="canKaoFuJian != null  and canKaoFuJian != ''"> and can_kao_fu_jian = #{canKaoFuJian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shuJuCanShu != null  and shuJuCanShu != ''"> and shu_ju_can_shu = #{shuJuCanShu}</if>
+            <if test="yaowujiben != null  and yaowujiben != ''"> and yaoWUJiben = #{yaowujiben}</if>
+            <if test="yaodaidong != null  and yaodaidong != ''"> and yaoDaidong = #{yaodaidong}</if>
+            <if test="zhiliaoyaowu != null  and zhiliaoyaowu != ''"> and zhiLiaoyaowu = #{zhiliaoyaowu}</if>
+            <if test="yaopwuxianghu != null  and yaopwuxianghu != ''"> and yaopWuxianghu = #{yaopwuxianghu}</if>
+        </where>
+    </select>
+<!--    // 致敏文献-->
+    <select id="selectTdmWenXianShuJuListSensitization" parameterType="TdmWenXianShuJu" resultMap="TdmWenXianShuJuResult">
+        <include refid="selectTdmWenXianShuJuVo"/>
+        <where>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            and lei_xing = '3'
+            <if test="biaoTi != null  and biaoTi != ''"> and biao_ti = #{biaoTi}</if>
+            <if test="zuoZhe != null  and zuoZhe != ''"> and zuo_zhe = #{zuoZhe}</if>
+            <if test="guanJianCi != null  and guanJianCi != ''"> and guan_jian_ci = #{guanJianCi}</if>
+            <if test="nianFen != null  and nianFen != ''"> and nian_fen = #{nianFen}</if>
+            <if test="laiYuan != null  and laiYuan != ''"> and lai_yuan = #{laiYuan}</if>
+            <if test="zhaiYao != null  and zhaiYao != ''"> and zhai_yao = #{zhaiYao}</if>
+            <if test="canKaoLianJie != null  and canKaoLianJie != ''"> and can_kao_lian_jie = #{canKaoLianJie}</if>
+            <if test="canKaoFuJian != null  and canKaoFuJian != ''"> and can_kao_fu_jian = #{canKaoFuJian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shuJuCanShu != null  and shuJuCanShu != ''"> and shu_ju_can_shu = #{shuJuCanShu}</if>
+            <if test="yaowujiben != null  and yaowujiben != ''"> and yaoWUJiben = #{yaowujiben}</if>
+            <if test="yaodaidong != null  and yaodaidong != ''"> and yaoDaidong = #{yaodaidong}</if>
+            <if test="zhiliaoyaowu != null  and zhiliaoyaowu != ''"> and zhiLiaoyaowu = #{zhiliaoyaowu}</if>
+            <if test="yaopwuxianghu != null  and yaopwuxianghu != ''"> and yaopWuxianghu = #{yaopwuxianghu}</if>
+        </where>
+    </select>
+<!--    文献库-->
+    <select id="selectTdmWenXianShuJuListLiterature" parameterType="TdmWenXianShuJu" resultMap="TdmWenXianShuJuResult">
+        <include refid="selectTdmWenXianShuJuVo"/>
+        <where>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            and lei_xing = '4'
+            <if test="biaoTi != null  and biaoTi != ''"> and biao_ti = #{biaoTi}</if>
+            <if test="zuoZhe != null  and zuoZhe != ''"> and zuo_zhe = #{zuoZhe}</if>
+            <if test="guanJianCi != null  and guanJianCi != ''"> and guan_jian_ci = #{guanJianCi}</if>
+            <if test="nianFen != null  and nianFen != ''"> and nian_fen = #{nianFen}</if>
+            <if test="laiYuan != null  and laiYuan != ''"> and lai_yuan = #{laiYuan}</if>
+            <if test="zhaiYao != null  and zhaiYao != ''"> and zhai_yao = #{zhaiYao}</if>
+            <if test="canKaoLianJie != null  and canKaoLianJie != ''"> and can_kao_lian_jie = #{canKaoLianJie}</if>
+            <if test="canKaoFuJian != null  and canKaoFuJian != ''"> and can_kao_fu_jian = #{canKaoFuJian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shuJuCanShu != null  and shuJuCanShu != ''"> and shu_ju_can_shu = #{shuJuCanShu}</if>
+            <if test="yaowujiben != null  and yaowujiben != ''"> and yaoWUJiben = #{yaowujiben}</if>
+            <if test="yaodaidong != null  and yaodaidong != ''"> and yaoDaidong = #{yaodaidong}</if>
+            <if test="zhiliaoyaowu != null  and zhiliaoyaowu != ''"> and zhiLiaoyaowu = #{zhiliaoyaowu}</if>
+            <if test="yaopwuxianghu != null  and yaopwuxianghu != ''"> and yaopWuxianghu = #{yaopwuxianghu}</if>
+        </where>
+    </select>
+
+    <insert id="insertTdmWenXianShuJu" parameterType="TdmWenXianShuJu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_wen_xian_shu_ju
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="leiXing != null">lei_xing,</if>
+            <if test="biaoTi != null and biaoTi != ''">biao_ti,</if>
+            <if test="zuoZhe != null and zuoZhe != ''">zuo_zhe,</if>
+            <if test="guanJianCi != null">guan_jian_ci,</if>
+            <if test="nianFen != null">nian_fen,</if>
+            <if test="laiYuan != null">lai_yuan,</if>
+            <if test="zhaiYao != null">zhai_yao,</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie,</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng,</if>
+            <if test="shuJuCanShu != null">shu_ju_can_shu,</if>
+            <if test="yaowujiben != null">yaoWUJiben,</if>
+            <if test="yaodaidong != null">yaoDaidong,</if>
+            <if test="zhiliaoyaowu != null">zhiLiaoyaowu,</if>
+            <if test="yaopwuxianghu != null">yaopWuxianghu,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="leiXing != null">#{leiXing},</if>
+            <if test="biaoTi != null and biaoTi != ''">#{biaoTi},</if>
+            <if test="zuoZhe != null and zuoZhe != ''">#{zuoZhe},</if>
+            <if test="guanJianCi != null">#{guanJianCi},</if>
+            <if test="nianFen != null">#{nianFen},</if>
+            <if test="laiYuan != null">#{laiYuan},</if>
+            <if test="zhaiYao != null">#{zhaiYao},</if>
+            <if test="canKaoLianJie != null">#{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">#{canKaoFuJian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="yaoPinMingCheng != null">#{yaoPinMingCheng},</if>
+            <if test="shuJuCanShu != null">#{shuJuCanShu},</if>
+            <if test="yaowujiben != null">#{yaowujiben},</if>
+            <if test="yaodaidong != null">#{yaodaidong},</if>
+            <if test="zhiliaoyaowu != null">#{zhiliaoyaowu},</if>
+            <if test="yaopwuxianghu != null">#{yaopwuxianghu},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmWenXianShuJu" parameterType="TdmWenXianShuJu">
+        update tdm_wen_xian_shu_ju
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="leiXing != null">lei_xing = #{leiXing},</if>
+            <if test="biaoTi != null and biaoTi != ''">biao_ti = #{biaoTi},</if>
+            <if test="zuoZhe != null and zuoZhe != ''">zuo_zhe = #{zuoZhe},</if>
+            <if test="guanJianCi != null">guan_jian_ci = #{guanJianCi},</if>
+            <if test="nianFen != null">nian_fen = #{nianFen},</if>
+            <if test="laiYuan != null">lai_yuan = #{laiYuan},</if>
+            <if test="zhaiYao != null">zhai_yao = #{zhaiYao},</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie = #{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian = #{canKaoFuJian},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng = #{yaoPinMingCheng},</if>
+            <if test="shuJuCanShu != null">shu_ju_can_shu = #{shuJuCanShu},</if>
+            <if test="yaowujiben != null">yaoWUJiben = #{yaowujiben},</if>
+            <if test="yaodaidong != null">yaoDaidong = #{yaodaidong},</if>
+            <if test="zhiliaoyaowu != null">zhiLiaoyaowu = #{zhiliaoyaowu},</if>
+            <if test="yaopwuxianghu != null">yaopWuxianghu = #{yaopwuxianghu},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmWenXianShuJuById" parameterType="Long">
+        delete from tdm_wen_xian_shu_ju where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmWenXianShuJuByIds" parameterType="String">
+        delete from tdm_wen_xian_shu_ju where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <insert id="insertTdmWenXianShuJuSensitization" parameterType="TdmWenXianShuJu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_wen_xian_shu_ju
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="leiXing != null">lei_xing,</if>
+            <if test="biaoTi != null and biaoTi != ''">biao_ti,</if>
+            <if test="zuoZhe != null and zuoZhe != ''">zuo_zhe,</if>
+            <if test="guanJianCi != null">guan_jian_ci,</if>
+            <if test="nianFen != null">nian_fen,</if>
+            <if test="laiYuan != null">lai_yuan,</if>
+            <if test="zhaiYao != null">zhai_yao,</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie,</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng,</if>
+            <if test="shuJuCanShu != null">shu_ju_can_shu,</if>
+            <if test="yaowujiben != null">yaoWUJiben,</if>
+            <if test="yaodaidong != null">yaoDaidong,</if>
+            <if test="zhiliaoyaowu != null">zhiLiaoyaowu,</if>
+            <if test="yaopwuxianghu != null">yaopWuxianghu,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="leiXing != null">#{leiXing},</if>
+            <if test="biaoTi != null and biaoTi != ''">#{biaoTi},</if>
+            <if test="zuoZhe != null and zuoZhe != ''">#{zuoZhe},</if>
+            <if test="guanJianCi != null">#{guanJianCi},</if>
+            <if test="nianFen != null">#{nianFen},</if>
+            <if test="laiYuan != null">#{laiYuan},</if>
+            <if test="zhaiYao != null">#{zhaiYao},</if>
+            <if test="canKaoLianJie != null">#{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">#{canKaoFuJian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="yaoPinMingCheng != null">#{yaoPinMingCheng},</if>
+            <if test="shuJuCanShu != null">#{shuJuCanShu},</if>
+            <if test="yaowujiben != null">#{yaowujiben},</if>
+            <if test="yaodaidong != null">#{yaodaidong},</if>
+            <if test="zhiliaoyaowu != null">#{zhiliaoyaowu},</if>
+            <if test="yaopwuxianghu != null">#{yaopwuxianghu},</if>
+        </trim>
+    </insert>
+    <insert id="insertTdmWenXianShuJuLiterature" parameterType="TdmWenXianShuJu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_wen_xian_shu_ju
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="leiXing != null">lei_xing,</if>
+            <if test="biaoTi != null and biaoTi != ''">biao_ti,</if>
+            <if test="zuoZhe != null and zuoZhe != ''">zuo_zhe,</if>
+            <if test="guanJianCi != null">guan_jian_ci,</if>
+            <if test="nianFen != null">nian_fen,</if>
+            <if test="laiYuan != null">lai_yuan,</if>
+            <if test="zhaiYao != null">zhai_yao,</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie,</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng,</if>
+            <if test="shuJuCanShu != null">shu_ju_can_shu,</if>
+            <if test="yaowujiben != null">yaoWUJiben,</if>
+            <if test="yaodaidong != null">yaoDaidong,</if>
+            <if test="zhiliaoyaowu != null">zhiLiaoyaowu,</if>
+            <if test="yaopwuxianghu != null">yaopWuxianghu,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="leiXing != null">#{leiXing},</if>
+            <if test="biaoTi != null and biaoTi != ''">#{biaoTi},</if>
+            <if test="zuoZhe != null and zuoZhe != ''">#{zuoZhe},</if>
+            <if test="guanJianCi != null">#{guanJianCi},</if>
+            <if test="nianFen != null">#{nianFen},</if>
+            <if test="laiYuan != null">#{laiYuan},</if>
+            <if test="zhaiYao != null">#{zhaiYao},</if>
+            <if test="canKaoLianJie != null">#{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">#{canKaoFuJian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="yaoPinMingCheng != null">#{yaoPinMingCheng},</if>
+            <if test="shuJuCanShu != null">#{shuJuCanShu},</if>
+            <if test="yaowujiben != null">#{yaowujiben},</if>
+            <if test="yaodaidong != null">#{yaodaidong},</if>
+            <if test="zhiliaoyaowu != null">#{zhiliaoyaowu},</if>
+            <if test="yaopwuxianghu != null">#{yaopwuxianghu},</if>
+        </trim>
+    </insert>
+    <insert id="insertTdmWenXianShuJuComplex" parameterType="TdmWenXianShuJu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_wen_xian_shu_ju
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="leiXing != null">lei_xing,</if>
+            <if test="biaoTi != null and biaoTi != ''">biao_ti,</if>
+            <if test="zuoZhe != null and zuoZhe != ''">zuo_zhe,</if>
+            <if test="guanJianCi != null">guan_jian_ci,</if>
+            <if test="nianFen != null">nian_fen,</if>
+            <if test="laiYuan != null">lai_yuan,</if>
+            <if test="zhaiYao != null">zhai_yao,</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie,</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+            <if test="yaoPinMingCheng != null">yao_pin_ming_cheng,</if>
+            <if test="shuJuCanShu != null">shu_ju_can_shu,</if>
+            <if test="yaowujiben != null">yaoWUJiben,</if>
+            <if test="yaodaidong != null">yaoDaidong,</if>
+            <if test="zhiliaoyaowu != null">zhiLiaoyaowu,</if>
+            <if test="yaopwuxianghu != null">yaopWuxianghu,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="leiXing != null">#{leiXing},</if>
+            <if test="biaoTi != null and biaoTi != ''">#{biaoTi},</if>
+            <if test="zuoZhe != null and zuoZhe != ''">#{zuoZhe},</if>
+            <if test="guanJianCi != null">#{guanJianCi},</if>
+            <if test="nianFen != null">#{nianFen},</if>
+            <if test="laiYuan != null">#{laiYuan},</if>
+            <if test="zhaiYao != null">#{zhaiYao},</if>
+            <if test="canKaoLianJie != null">#{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">#{canKaoFuJian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+            <if test="yaoPinMingCheng != null">#{yaoPinMingCheng},</if>
+            <if test="shuJuCanShu != null">#{shuJuCanShu},</if>
+            <if test="yaowujiben != null">#{yaowujiben},</if>
+            <if test="yaodaidong != null">#{yaodaidong},</if>
+            <if test="zhiliaoyaowu != null">#{zhiliaoyaowu},</if>
+            <if test="yaopwuxianghu != null">#{yaopwuxianghu},</if>
+        </trim>
+    </insert>
+
+
+
+</mapper>

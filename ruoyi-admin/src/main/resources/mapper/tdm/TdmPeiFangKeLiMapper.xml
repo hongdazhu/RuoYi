@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmPeiFangKeLiMapper">
+    
+    <resultMap type="TdmPeiFangKeLi" id="TdmPeiFangKeLiResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="mingCheng"    column="ming_cheng"    />
+        <result property="laiYaun"    column="lai_yaun"    />
+        <result property="zhiFa"    column="zhi_fa"    />
+        <result property="xingZhuang"    column="xing_zhuang"    />
+        <result property="jianBie"    column="jian_bie"    />
+        <result property="jianCha"    column="jian_cha"    />
+        <result property="yiChuWu"    column="yi_chu_wu"    />
+        <result property="teZhengTuPu"    column="te_zheng_tu_pu"    />
+        <result property="hanLiangCeDing"    column="han_liang_ce_ding"    />
+        <result property="guiGe"    column="gui_ge"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmPeiFangKeLiVo">
+        select id, type_id, create_time, update_time, ming_cheng, lai_yaun, zhi_fa, xing_zhuang, jian_bie, jian_cha, yi_chu_wu, te_zheng_tu_pu, han_liang_ce_ding, gui_ge, shen_he from tdm_pei_fang_ke_li
+    </sql>
+
+    <select id="selectTdmPeiFangKeLiList" parameterType="TdmPeiFangKeLi" resultMap="TdmPeiFangKeLiResult">
+        <include refid="selectTdmPeiFangKeLiVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="mingCheng != null  and mingCheng != ''"> and ming_cheng = #{mingCheng}</if>
+            <if test="laiYaun != null  and laiYaun != ''"> and lai_yaun = #{laiYaun}</if>
+            <if test="zhiFa != null  and zhiFa != ''"> and zhi_fa = #{zhiFa}</if>
+            <if test="xingZhuang != null  and xingZhuang != ''"> and xing_zhuang = #{xingZhuang}</if>
+            <if test="jianBie != null  and jianBie != ''"> and jian_bie = #{jianBie}</if>
+            <if test="jianCha != null  and jianCha != ''"> and jian_cha = #{jianCha}</if>
+            <if test="yiChuWu != null  and yiChuWu != ''"> and yi_chu_wu = #{yiChuWu}</if>
+            <if test="teZhengTuPu != null  and teZhengTuPu != ''"> and te_zheng_tu_pu = #{teZhengTuPu}</if>
+            <if test="hanLiangCeDing != null  and hanLiangCeDing != ''"> and han_liang_ce_ding = #{hanLiangCeDing}</if>
+            <if test="guiGe != null  and guiGe != ''"> and gui_ge = #{guiGe}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmPeiFangKeLiById" parameterType="Long" resultMap="TdmPeiFangKeLiResult">
+        <include refid="selectTdmPeiFangKeLiVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmPeiFangKeLi" parameterType="TdmPeiFangKeLi" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_pei_fang_ke_li
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="mingCheng != null">ming_cheng,</if>
+            <if test="laiYaun != null">lai_yaun,</if>
+            <if test="zhiFa != null">zhi_fa,</if>
+            <if test="xingZhuang != null">xing_zhuang,</if>
+            <if test="jianBie != null">jian_bie,</if>
+            <if test="jianCha != null">jian_cha,</if>
+            <if test="yiChuWu != null">yi_chu_wu,</if>
+            <if test="teZhengTuPu != null">te_zheng_tu_pu,</if>
+            <if test="hanLiangCeDing != null">han_liang_ce_ding,</if>
+            <if test="guiGe != null">gui_ge,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="mingCheng != null">#{mingCheng},</if>
+            <if test="laiYaun != null">#{laiYaun},</if>
+            <if test="zhiFa != null">#{zhiFa},</if>
+            <if test="xingZhuang != null">#{xingZhuang},</if>
+            <if test="jianBie != null">#{jianBie},</if>
+            <if test="jianCha != null">#{jianCha},</if>
+            <if test="yiChuWu != null">#{yiChuWu},</if>
+            <if test="teZhengTuPu != null">#{teZhengTuPu},</if>
+            <if test="hanLiangCeDing != null">#{hanLiangCeDing},</if>
+            <if test="guiGe != null">#{guiGe},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmPeiFangKeLi" parameterType="TdmPeiFangKeLi">
+        update tdm_pei_fang_ke_li
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="mingCheng != null">ming_cheng = #{mingCheng},</if>
+            <if test="laiYaun != null">lai_yaun = #{laiYaun},</if>
+            <if test="zhiFa != null">zhi_fa = #{zhiFa},</if>
+            <if test="xingZhuang != null">xing_zhuang = #{xingZhuang},</if>
+            <if test="jianBie != null">jian_bie = #{jianBie},</if>
+            <if test="jianCha != null">jian_cha = #{jianCha},</if>
+            <if test="yiChuWu != null">yi_chu_wu = #{yiChuWu},</if>
+            <if test="teZhengTuPu != null">te_zheng_tu_pu = #{teZhengTuPu},</if>
+            <if test="hanLiangCeDing != null">han_liang_ce_ding = #{hanLiangCeDing},</if>
+            <if test="guiGe != null">gui_ge = #{guiGe},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmPeiFangKeLiById" parameterType="Long">
+        delete from tdm_pei_fang_ke_li where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmPeiFangKeLiByIds" parameterType="String">
+        delete from tdm_pei_fang_ke_li where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

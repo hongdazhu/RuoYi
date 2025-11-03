@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmKdZhiFenXiLiLunMapper">
+
+    <resultMap type="TdmKdZhiFenXiLiLun" id="TdmKdZhiFenXiLiLunResult">
+        <result property="id"    column="id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="kdType"    column="kd_type"    />
+        <result property="kdName"    column="kd_name"    />
+        <result property="uedit"    column="uedit"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmKdZhiFenXiLiLunVo">
+        select id, create_by_name, create_time, update_by_name, update_time, kd_type, kd_name, uedit, type_id, shen_he from tdm_kd_zhi_fen_xi_li_lun
+    </sql>
+
+    <select id="selectTdmKdZhiFenXiLiLunList" parameterType="TdmKdZhiFenXiLiLun" resultMap="TdmKdZhiFenXiLiLunResult">
+        <include refid="selectTdmKdZhiFenXiLiLunVo"/>
+        <where>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="kdType != null "> and kd_type = #{kdType}</if>
+            <if test="kdName != null  and kdName != ''"> and kd_name like concat('%', #{kdName}, '%')</if>
+            <if test="uedit != null  and uedit != ''"> and uedit = #{uedit}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+
+    <select id="selectTdmKdZhiFenXiLiLunById" parameterType="Long" resultMap="TdmKdZhiFenXiLiLunResult">
+        <include refid="selectTdmKdZhiFenXiLiLunVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertTdmKdZhiFenXiLiLun" parameterType="TdmKdZhiFenXiLiLun" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_kd_zhi_fen_xi_li_lun
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="kdType != null">kd_type,</if>
+            <if test="kdName != null">kd_name,</if>
+            <if test="uedit != null">uedit,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="kdType != null">#{kdType},</if>
+            <if test="kdName != null">#{kdName},</if>
+            <if test="uedit != null">#{uedit},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+        </trim>
+    </insert>
+
+    <update id="updateTdmKdZhiFenXiLiLun" parameterType="TdmKdZhiFenXiLiLun">
+        update tdm_kd_zhi_fen_xi_li_lun
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="kdType != null">kd_type = #{kdType},</if>
+            <if test="kdName != null">kd_name = #{kdName},</if>
+            <if test="uedit != null">uedit = #{uedit},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmKdZhiFenXiLiLunById" parameterType="Long">
+        delete from tdm_kd_zhi_fen_xi_li_lun where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmKdZhiFenXiLiLunByIds" parameterType="String">
+        delete from tdm_kd_zhi_fen_xi_li_lun where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmCmcWenXianMapper">
+    
+    <resultMap type="TdmCmcWenXian" id="TdmCmcWenXianResult">
+        <result property="id"    column="id"    />
+        <result property="leiXing"    column="lei_xing"    />
+        <result property="gaunJianCi"    column="gaun_jian_ci"    />
+        <result property="biaoTi"    column="biao_ti"    />
+        <result property="zuoZhe"    column="zuo_zhe"    />
+        <result property="nianFen"    column="nian_fen"    />
+        <result property="yinYongLv"    column="yin_yong_lv"    />
+        <result property="laiYuan"    column="lai_yuan"    />
+        <result property="zhaiYao"    column="zhai_yao"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmCmcWenXianVo">
+        select id, lei_xing, gaun_jian_ci, biao_ti, zuo_zhe, nian_fen, yin_yong_lv, lai_yuan, zhai_yao, type_id, shen_he from tdm_cmc_wen_xian
+    </sql>
+
+    <select id="selectTdmCmcWenXianList" parameterType="TdmCmcWenXian" resultMap="TdmCmcWenXianResult">
+        <include refid="selectTdmCmcWenXianVo"/>
+        <where>  
+            <if test="leiXing != null "> and lei_xing = #{leiXing}</if>
+            <if test="gaunJianCi != null  and gaunJianCi != ''"> and gaun_jian_ci = #{gaunJianCi}</if>
+            <if test="biaoTi != null  and biaoTi != ''"> and biao_ti = #{biaoTi}</if>
+            <if test="zuoZhe != null  and zuoZhe != ''"> and zuo_zhe = #{zuoZhe}</if>
+            <if test="nianFen != null  and nianFen != ''"> and nian_fen = #{nianFen}</if>
+            <if test="yinYongLv != null  and yinYongLv != ''"> and yin_yong_lv = #{yinYongLv}</if>
+            <if test="laiYuan != null  and laiYuan != ''"> and lai_yuan = #{laiYuan}</if>
+            <if test="zhaiYao != null  and zhaiYao != ''"> and zhai_yao = #{zhaiYao}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmCmcWenXianById" parameterType="Long" resultMap="TdmCmcWenXianResult">
+        <include refid="selectTdmCmcWenXianVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmCmcWenXian" parameterType="TdmCmcWenXian">
+        insert into tdm_cmc_wen_xian
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="leiXing != null">lei_xing,</if>
+            <if test="gaunJianCi != null">gaun_jian_ci,</if>
+            <if test="biaoTi != null">biao_ti,</if>
+            <if test="zuoZhe != null">zuo_zhe,</if>
+            <if test="nianFen != null">nian_fen,</if>
+            <if test="yinYongLv != null">yin_yong_lv,</if>
+            <if test="laiYuan != null">lai_yuan,</if>
+            <if test="zhaiYao != null">zhai_yao,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="leiXing != null">#{leiXing},</if>
+            <if test="gaunJianCi != null">#{gaunJianCi},</if>
+            <if test="biaoTi != null">#{biaoTi},</if>
+            <if test="zuoZhe != null">#{zuoZhe},</if>
+            <if test="nianFen != null">#{nianFen},</if>
+            <if test="yinYongLv != null">#{yinYongLv},</if>
+            <if test="laiYuan != null">#{laiYuan},</if>
+            <if test="zhaiYao != null">#{zhaiYao},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmCmcWenXian" parameterType="TdmCmcWenXian">
+        update tdm_cmc_wen_xian
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="leiXing != null">lei_xing = #{leiXing},</if>
+            <if test="gaunJianCi != null">gaun_jian_ci = #{gaunJianCi},</if>
+            <if test="biaoTi != null">biao_ti = #{biaoTi},</if>
+            <if test="zuoZhe != null">zuo_zhe = #{zuoZhe},</if>
+            <if test="nianFen != null">nian_fen = #{nianFen},</if>
+            <if test="yinYongLv != null">yin_yong_lv = #{yinYongLv},</if>
+            <if test="laiYuan != null">lai_yuan = #{laiYuan},</if>
+            <if test="zhaiYao != null">zhai_yao = #{zhaiYao},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmCmcWenXianById" parameterType="Long">
+        delete from tdm_cmc_wen_xian where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmCmcWenXianByIds" parameterType="String">
+        delete from tdm_cmc_wen_xian where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

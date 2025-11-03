@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmLianJieShuJuKuMapper">
+    
+    <resultMap type="TdmLianJieShuJuKu" id="TdmLianJieShuJuKuResult">
+        <result property="id"    column="id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="wangZhiLianJie"    column="wang_zhi_lian_jie"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmLianJieShuJuKuVo">
+        select id, create_time, update_time, wang_zhi_lian_jie, type_id, shen_he from tdm_lian_jie_shu_ju_ku
+    </sql>
+
+    <select id="selectTdmLianJieShuJuKuList" parameterType="TdmLianJieShuJuKu" resultMap="TdmLianJieShuJuKuResult">
+        <include refid="selectTdmLianJieShuJuKuVo"/>
+        <where>  
+            <if test="wangZhiLianJie != null  and wangZhiLianJie != ''"> and wang_zhi_lian_jie = #{wangZhiLianJie}</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmLianJieShuJuKuById" parameterType="Long" resultMap="TdmLianJieShuJuKuResult">
+        <include refid="selectTdmLianJieShuJuKuVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmLianJieShuJuKu" parameterType="TdmLianJieShuJuKu" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_lian_jie_shu_ju_ku
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="wangZhiLianJie != null">wang_zhi_lian_jie,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="wangZhiLianJie != null">#{wangZhiLianJie},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmLianJieShuJuKu" parameterType="TdmLianJieShuJuKu">
+        update tdm_lian_jie_shu_ju_ku
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="wangZhiLianJie != null">wang_zhi_lian_jie = #{wangZhiLianJie},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmLianJieShuJuKuById" parameterType="Long">
+        delete from tdm_lian_jie_shu_ju_ku where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmLianJieShuJuKuByIds" parameterType="String">
+        delete from tdm_lian_jie_shu_ju_ku where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.tdm.mapper.TdmUsaMapper">
+    
+    <resultMap type="TdmUsa" id="TdmUsaResult">
+        <result property="id"    column="id"    />
+        <result property="pdb"    column="pdb"    />
+        <result property="linkName"    column="link_name"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmUsaVo">
+        select id, pdb, link_name, type_id, shen_he from tdm_usa
+    </sql>
+
+    <select id="selectTdmUsaList" parameterType="TdmUsa" resultMap="TdmUsaResult">
+        <include refid="selectTdmUsaVo"/>
+        <where>  
+            <if test="pdb != null  and pdb != ''"> and pdb = #{pdb}</if>
+            <if test="linkName != null  and linkName != ''"> and link_name like concat('%', #{linkName}, '%')</if>
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmUsaById" parameterType="Long" resultMap="TdmUsaResult">
+        <include refid="selectTdmUsaVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmUsa" parameterType="TdmUsa" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_usa
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="pdb != null">pdb,</if>
+            <if test="linkName != null">link_name,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="pdb != null">#{pdb},</if>
+            <if test="linkName != null">#{linkName},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmUsa" parameterType="TdmUsa">
+        update tdm_usa
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pdb != null">pdb = #{pdb},</if>
+            <if test="linkName != null">link_name = #{linkName},</if>
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmUsaById" parameterType="Long">
+        delete from tdm_usa where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmUsaByIds" parameterType="String">
+        delete from tdm_usa where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.web.admin.mapper.TdmFdaMapper">
+    
+    <resultMap type="TdmFda" id="TdmFdaResult">
+        <result property="id"    column="id"    />
+        <result property="typeId"    column="type_id"    />
+        <result property="yaoPinMingCheng"    column="yao_pin_ming_cheng"    />
+        <result property="shiYingZheng"    column="shi_ying_zheng"    />
+        <result property="huoXingChengFen"    column="huo_xing_cheng_fen"    />
+        <result property="feiHuoXingChengFen"    column="fei_huo_xing_cheng_fen"    />
+        <result property="jiXingGuiGe"    column="ji_xing_gui_ge"    />
+        <result property="geiYao"    column="gei_yao"    />
+        <result property="guiGe"    column="gui_ge"    />
+        <result property="fenZiJieGou"    column="fen_zi_jie_gou"    />
+        <result property="wuLiTeXing"    column="wu_li_te_xing"    />
+        <result property="linChuangFanYing"    column="lin_chuang_fan_ying"    />
+        <result property="buLiangFanYing"    column="bu_liang_fan_ying"    />
+        <result property="jinJiRenQun"    column="jin_ji_ren_qun"    />
+        <result property="zhuCang"    column="zhu_cang"    />
+        <result property="canKaoLianJie"    column="can_kao_lian_jie"    />
+        <result property="canKaoFuJian"    column="can_kao_fu_jian"    />
+        <result property="state"    column="state"    />
+        <result property="chuShenYiJian"    column="chu_shen_yi_jian"    />
+        <result property="zhongShenYiJian"    column="zhong_shen_yi_jian"    />
+        <result property="createById"    column="create_by_id"    />
+        <result property="createByName"    column="create_by_name"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateById"    column="update_by_id"    />
+        <result property="updateByName"    column="update_by_name"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="shenHe"    column="shen_he"    />
+    </resultMap>
+
+    <sql id="selectTdmFdaVo">
+        select id, type_id, yao_pin_ming_cheng, shi_ying_zheng, huo_xing_cheng_fen, fei_huo_xing_cheng_fen, ji_xing_gui_ge, gei_yao, gui_ge, fen_zi_jie_gou, wu_li_te_xing, lin_chuang_fan_ying, bu_liang_fan_ying, jin_ji_ren_qun, zhu_cang, can_kao_lian_jie, can_kao_fu_jian, state, chu_shen_yi_jian, zhong_shen_yi_jian, create_by_id, create_by_name, create_time, update_by_id, update_by_name, update_time, shen_he from tdm_fda
+    </sql>
+
+    <select id="selectTdmFdaList" parameterType="TdmFda" resultMap="TdmFdaResult">
+        <include refid="selectTdmFdaVo"/>
+        <where>  
+            <if test="typeId != null  and typeId != ''"> and type_id = #{typeId}</if>
+            <if test="yaoPinMingCheng != null  and yaoPinMingCheng != ''"> and yao_pin_ming_cheng = #{yaoPinMingCheng}</if>
+            <if test="shiYingZheng != null  and shiYingZheng != ''"> and shi_ying_zheng = #{shiYingZheng}</if>
+            <if test="huoXingChengFen != null  and huoXingChengFen != ''"> and huo_xing_cheng_fen = #{huoXingChengFen}</if>
+            <if test="feiHuoXingChengFen != null  and feiHuoXingChengFen != ''"> and fei_huo_xing_cheng_fen = #{feiHuoXingChengFen}</if>
+            <if test="jiXingGuiGe != null  and jiXingGuiGe != ''"> and ji_xing_gui_ge = #{jiXingGuiGe}</if>
+            <if test="geiYao != null  and geiYao != ''"> and gei_yao = #{geiYao}</if>
+            <if test="guiGe != null  and guiGe != ''"> and gui_ge = #{guiGe}</if>
+            <if test="fenZiJieGou != null  and fenZiJieGou != ''"> and fen_zi_jie_gou = #{fenZiJieGou}</if>
+            <if test="wuLiTeXing != null  and wuLiTeXing != ''"> and wu_li_te_xing = #{wuLiTeXing}</if>
+            <if test="linChuangFanYing != null  and linChuangFanYing != ''"> and lin_chuang_fan_ying = #{linChuangFanYing}</if>
+            <if test="buLiangFanYing != null  and buLiangFanYing != ''"> and bu_liang_fan_ying = #{buLiangFanYing}</if>
+            <if test="jinJiRenQun != null  and jinJiRenQun != ''"> and jin_ji_ren_qun = #{jinJiRenQun}</if>
+            <if test="zhuCang != null  and zhuCang != ''"> and zhu_cang = #{zhuCang}</if>
+            <if test="canKaoLianJie != null  and canKaoLianJie != ''"> and can_kao_lian_jie = #{canKaoLianJie}</if>
+            <if test="canKaoFuJian != null  and canKaoFuJian != ''"> and can_kao_fu_jian = #{canKaoFuJian}</if>
+            <if test="state != null "> and state = #{state}</if>
+            <if test="chuShenYiJian != null  and chuShenYiJian != ''"> and chu_shen_yi_jian = #{chuShenYiJian}</if>
+            <if test="zhongShenYiJian != null  and zhongShenYiJian != ''"> and zhong_shen_yi_jian = #{zhongShenYiJian}</if>
+            <if test="createById != null  and createById != ''"> and create_by_id = #{createById}</if>
+            <if test="createByName != null  and createByName != ''"> and create_by_name like concat('%', #{createByName}, '%')</if>
+            <if test="updateById != null  and updateById != ''"> and update_by_id = #{updateById}</if>
+            <if test="updateByName != null  and updateByName != ''"> and update_by_name like concat('%', #{updateByName}, '%')</if>
+            <if test="shenHe != null "> and shen_he = #{shenHe}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdmFdaById" parameterType="Long" resultMap="TdmFdaResult">
+        <include refid="selectTdmFdaVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertTdmFda" parameterType="TdmFda" useGeneratedKeys="true" keyProperty="id">
+        insert into tdm_fda
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">type_id,</if>
+            <if test="yaoPinMingCheng != null and yaoPinMingCheng != ''">yao_pin_ming_cheng,</if>
+            <if test="shiYingZheng != null">shi_ying_zheng,</if>
+            <if test="huoXingChengFen != null and huoXingChengFen != ''">huo_xing_cheng_fen,</if>
+            <if test="feiHuoXingChengFen != null">fei_huo_xing_cheng_fen,</if>
+            <if test="jiXingGuiGe != null">ji_xing_gui_ge,</if>
+            <if test="geiYao != null">gei_yao,</if>
+            <if test="guiGe != null">gui_ge,</if>
+            <if test="fenZiJieGou != null">fen_zi_jie_gou,</if>
+            <if test="wuLiTeXing != null">wu_li_te_xing,</if>
+            <if test="linChuangFanYing != null">lin_chuang_fan_ying,</if>
+            <if test="buLiangFanYing != null">bu_liang_fan_ying,</if>
+            <if test="jinJiRenQun != null">jin_ji_ren_qun,</if>
+            <if test="zhuCang != null">zhu_cang,</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie,</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian,</if>
+            <if test="state != null">state,</if>
+            <if test="chuShenYiJian != null">chu_shen_yi_jian,</if>
+            <if test="zhongShenYiJian != null">zhong_shen_yi_jian,</if>
+            <if test="createById != null">create_by_id,</if>
+            <if test="createByName != null">create_by_name,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateById != null">update_by_id,</if>
+            <if test="updateByName != null">update_by_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="shenHe != null">shen_he,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="typeId != null">#{typeId},</if>
+            <if test="yaoPinMingCheng != null and yaoPinMingCheng != ''">#{yaoPinMingCheng},</if>
+            <if test="shiYingZheng != null">#{shiYingZheng},</if>
+            <if test="huoXingChengFen != null and huoXingChengFen != ''">#{huoXingChengFen},</if>
+            <if test="feiHuoXingChengFen != null">#{feiHuoXingChengFen},</if>
+            <if test="jiXingGuiGe != null">#{jiXingGuiGe},</if>
+            <if test="geiYao != null">#{geiYao},</if>
+            <if test="guiGe != null">#{guiGe},</if>
+            <if test="fenZiJieGou != null">#{fenZiJieGou},</if>
+            <if test="wuLiTeXing != null">#{wuLiTeXing},</if>
+            <if test="linChuangFanYing != null">#{linChuangFanYing},</if>
+            <if test="buLiangFanYing != null">#{buLiangFanYing},</if>
+            <if test="jinJiRenQun != null">#{jinJiRenQun},</if>
+            <if test="zhuCang != null">#{zhuCang},</if>
+            <if test="canKaoLianJie != null">#{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">#{canKaoFuJian},</if>
+            <if test="state != null">#{state},</if>
+            <if test="chuShenYiJian != null">#{chuShenYiJian},</if>
+            <if test="zhongShenYiJian != null">#{zhongShenYiJian},</if>
+            <if test="createById != null">#{createById},</if>
+            <if test="createByName != null">#{createByName},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateById != null">#{updateById},</if>
+            <if test="updateByName != null">#{updateByName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="shenHe != null">#{shenHe},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdmFda" parameterType="TdmFda">
+        update tdm_fda
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="typeId != null">type_id = #{typeId},</if>
+            <if test="yaoPinMingCheng != null and yaoPinMingCheng != ''">yao_pin_ming_cheng = #{yaoPinMingCheng},</if>
+            <if test="shiYingZheng != null">shi_ying_zheng = #{shiYingZheng},</if>
+            <if test="huoXingChengFen != null and huoXingChengFen != ''">huo_xing_cheng_fen = #{huoXingChengFen},</if>
+            <if test="feiHuoXingChengFen != null">fei_huo_xing_cheng_fen = #{feiHuoXingChengFen},</if>
+            <if test="jiXingGuiGe != null">ji_xing_gui_ge = #{jiXingGuiGe},</if>
+            <if test="geiYao != null">gei_yao = #{geiYao},</if>
+            <if test="guiGe != null">gui_ge = #{guiGe},</if>
+            <if test="fenZiJieGou != null">fen_zi_jie_gou = #{fenZiJieGou},</if>
+            <if test="wuLiTeXing != null">wu_li_te_xing = #{wuLiTeXing},</if>
+            <if test="linChuangFanYing != null">lin_chuang_fan_ying = #{linChuangFanYing},</if>
+            <if test="buLiangFanYing != null">bu_liang_fan_ying = #{buLiangFanYing},</if>
+            <if test="jinJiRenQun != null">jin_ji_ren_qun = #{jinJiRenQun},</if>
+            <if test="zhuCang != null">zhu_cang = #{zhuCang},</if>
+            <if test="canKaoLianJie != null">can_kao_lian_jie = #{canKaoLianJie},</if>
+            <if test="canKaoFuJian != null">can_kao_fu_jian = #{canKaoFuJian},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="chuShenYiJian != null">chu_shen_yi_jian = #{chuShenYiJian},</if>
+            <if test="zhongShenYiJian != null">zhong_shen_yi_jian = #{zhongShenYiJian},</if>
+            <if test="createById != null">create_by_id = #{createById},</if>
+            <if test="createByName != null">create_by_name = #{createByName},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateById != null">update_by_id = #{updateById},</if>
+            <if test="updateByName != null">update_by_name = #{updateByName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="shenHe != null">shen_he = #{shenHe},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteTdmFdaById" parameterType="Long">
+        delete from tdm_fda where id = #{id}
+    </delete>
+
+    <delete id="deleteTdmFdaByIds" parameterType="String">
+        delete from tdm_fda where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
